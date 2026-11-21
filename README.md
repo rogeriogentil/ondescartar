@@ -38,7 +38,8 @@ A aplicação abre em http://localhost:3000. Busque um item, por exemplo `pilhas
 | `npm run lint:arquitetura` | regras de importação do [ADR-004](docs/ADRs/ADR-004-organizacao-diretorios-modulos.md), com o dependency-cruiser |
 | `npm run verificar-tipos` | verificação de tipos do TypeScript |
 | `npm test` | testes de unidade, com o Vitest (`npm run test:observar` para o modo contínuo) |
-| `npm run verificar` | lint, regras de importação, tipos e testes, em sequência |
+| `npm run test:integracao` | testes de integração (`*.integracao.test.ts`), que vão usar o banco |
+| `npm run verificar` | lint, regras de importação, tipos e testes de unidade, em sequência; rode antes de cada commit |
 
 ## Estrutura do código
 Organizada por módulos de domínio, com as camadas dentro de cada módulo, como definido no [ADR-004](docs/ADRs/ADR-004-organizacao-diretorios-modulos.md):
