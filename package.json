@@ -7,9 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "lint:arquitetura": "depcruise src --config .dependency-cruiser.cjs",
-    "verificar-tipos": "tsc --noEmit",
-    "test": "vitest run",
+    "lint:arquitetura": "depcruise src --config .dependency-cruiser.cjs --output-type err-long",
+    "verificar-tipos": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unidade",
+    "test:integracao": "vitest run --project integracao --passWithNoTests",
     "test:observar": "vitest",
     "verificar": "npm run lint && npm run lint:arquitetura && npm run verificar-tipos && npm test"
   },
