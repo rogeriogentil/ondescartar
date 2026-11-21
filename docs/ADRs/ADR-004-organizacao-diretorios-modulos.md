@@ -1,7 +1,7 @@
 # ADR-004: Organização de diretórios e módulos do código
 
 - **Status:** proposta
-- **Versão:** 1.0.0
+- **Versão:** 1.0.1
 - **Domínio:** Aplicação
 - **Responsável:** Rogerio J. Gentil
 - **Data:** 2026-11-18
@@ -65,8 +65,8 @@ Verificadas no CI por fitness functions, que bloqueiam o merge quando uma regra 
 | Pasta | Pode importar |
 |---|---|
 | `dominio/` | o próprio `dominio/` e `compartilhado/dominio/` |
-| `aplicacao/` | `dominio/` e `compartilhado/aplicacao/` |
-| `infraestrutura/` | `aplicacao/`, `dominio/` e `compartilhado/infraestrutura/`; `persistencia/` e `integracao/` não importam uma à outra |
+| `aplicacao/` | `dominio/`, a própria `aplicacao/`, `compartilhado/dominio/` e `compartilhado/aplicacao/` |
+| `infraestrutura/` | `aplicacao/`, `dominio/`, a própria `infraestrutura/` e as mesmas camadas de `compartilhado/`; `persistencia/` e `integracao/` não importam uma à outra |
 | `apresentacao/` | tipos de `aplicacao/` e `dominio/` e `compartilhado/apresentacao/`; nunca `infraestrutura/` |
 | outro módulo | só o `index.ts` dele |
 | `app/` | o `index.ts` dos módulos, `composicao/` e `compartilhado/apresentacao/` |

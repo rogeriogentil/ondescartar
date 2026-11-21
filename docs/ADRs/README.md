@@ -14,7 +14,7 @@ Nenhuma ADR registrada ainda. As decisões de negócio (escopo, métricas de suc
 | ADR | Título | Status | Versão |
 |---|---|---|---|
 | [ADR-001](ADR-001-estilo-arquitetural.md) | Estilo arquitetural da aplicação | proposta | 1.2.0 |
-| [ADR-004](ADR-004-organizacao-diretorios-modulos.md) | Organização de diretórios e módulos do código | proposta | 1.0.0 |
+| [ADR-004](ADR-004-organizacao-diretorios-modulos.md) | Organização de diretórios e módulos do código | proposta | 1.0.1 |
 
 ## Tecnologia
 | ADR | Título | Status | Versão |
