@@ -13,21 +13,24 @@ module.exports = {
   forbidden: [
     {
       name: "sem-ciclos",
-      comment: "Ciclos de dependência são proibidos.",
+      comment: 
+        "Ciclo de dependência. Quebre o ciclo movendo o código comum para a camada de baixo (dominio/) ou invertendo a dependência com uma porta em aplicacao/portas/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: {},
       to: { circular: true },
     },
     {
       name: "ninguem-importa-app",
-      comment: "Nenhuma pasta importa src/app/.",
+      comment: 
+        "Nada importa src/app/. Mova o código reutilizado para o módulo (apresentacao/) ou para src/compartilhado/apresentacao/ e importe de lá. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { pathNot: "^src/app/" },
       to: { path: "^src/app/" },
     },
     {
       name: "app-so-index-composicao-apresentacao",
-      comment: "src/app/ importa só o index.ts dos módulos, composicao/ e compartilhado/apresentacao/.",
+      comment: 
+        "src/app/ importa só o index.ts dos módulos, src/composicao/ e src/compartilhado/apresentacao/. Exporte o que a página precisa no index.ts do módulo, ou pegue o caso de uso já montado em src/composicao/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: "^src/app/" },
       to: {
@@ -42,7 +45,8 @@ module.exports = {
     },
     {
       name: "modulo-so-pelo-index",
-      comment: "Um módulo acessa outro só pelo index.ts dele.",
+      comment: 
+        "Um módulo acessa outro só pelo index.ts dele. Exporte o que for preciso no index.ts do outro módulo e importe de lá, em vez de uma pasta interna. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: MODULO, pathNot: TESTE },
       to: {
@@ -52,7 +56,8 @@ module.exports = {
     },
     {
       name: "dominio-isolado",
-      comment: "dominio/ importa só o próprio dominio/ e compartilhado/dominio/.",
+      comment: 
+        "dominio/ importa só o próprio dominio/ e src/compartilhado/dominio/. Mova a regra de negócio para dominio/ ou, se ela precisa de algo externo, crie uma porta em aplicacao/portas/ e use-a em um caso de uso. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}dominio/`, pathNot: TESTE },
       to: {
@@ -62,7 +67,8 @@ module.exports = {
     },
     {
       name: "aplicacao-so-dominio",
-      comment: "aplicacao/ importa só dominio/, a própria aplicacao/ e compartilhado/aplicacao/ e compartilhado/dominio/.",
+      comment: 
+        "aplicacao/ importa só dominio/, a própria aplicacao/, src/compartilhado/dominio/ e src/compartilhado/aplicacao/. Para usar infraestrutura, declare uma porta em aplicacao/portas/ e ligue o adaptador em src/composicao/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}aplicacao/`, pathNot: TESTE },
       to: {
@@ -75,7 +81,8 @@ module.exports = {
     },
     {
       name: "infraestrutura-so-nucleo",
-      comment: "infraestrutura/ importa só aplicacao/, dominio/, a própria infraestrutura/ e compartilhado/.",
+      comment: 
+        "infraestrutura/ importa só aplicacao/, dominio/ e a própria infraestrutura/ do módulo, e as mesmas camadas de src/compartilhado/. Para usar outro módulo, passe pelo index.ts dele. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}infraestrutura/`, pathNot: TESTE },
       to: {
@@ -88,28 +95,32 @@ module.exports = {
     },
     {
       name: "persistencia-nao-importa-integracao",
-      comment: "persistencia/ e integracao/ não importam uma à outra.",
+      comment: 
+        "persistencia/ não importa integracao/. Se o repositório precisa da integração, receba-a por uma porta e faça a ligação em src/composicao/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}infraestrutura/persistencia/` },
       to: { path: "^src/modulos/[^/]+/infraestrutura/integracao/" },
     },
     {
       name: "integracao-nao-importa-persistencia",
-      comment: "persistencia/ e integracao/ não importam uma à outra.",
+      comment: 
+        "integracao/ não importa persistencia/. Se a integração precisa de dados, receba-os por uma porta e faça a ligação em src/composicao/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}infraestrutura/integracao/` },
       to: { path: "^src/modulos/[^/]+/infraestrutura/persistencia/" },
     },
     {
       name: "apresentacao-sem-infraestrutura",
-      comment: "apresentacao/ nunca importa infraestrutura/.",
+      comment: 
+        "apresentacao/ nunca importa infraestrutura/. O componente recebe os dados prontos por props; a página em src/app/ chama o caso de uso montado em src/composicao/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}apresentacao/` },
       to: { path: "^src/(modulos/[^/]+|compartilhado)/infraestrutura/" },
     },
     {
       name: "apresentacao-so-tipos-do-nucleo",
-      comment: "apresentacao/ importa só tipos de aplicacao/ e dominio/.",
+      comment: 
+        "apresentacao/ importa só tipos de aplicacao/ e dominio/. Use `import type`, e deixe a chamada ao caso de uso na página em src/app/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: `${MODULO}apresentacao/`, pathNot: TESTE },
       to: {
@@ -119,14 +130,16 @@ module.exports = {
     },
     {
       name: "nucleo-sem-framework-nem-banco",
-      comment: "dominio/ e aplicacao/ não importam React, Next.js, ORM nem driver de banco.",
+      comment: 
+        "dominio/ e aplicacao/ não importam React, Next.js, ORM nem driver de banco. Mova esse código para infraestrutura/ ou apresentacao/ e, se o núcleo precisar dele, declare uma porta em aplicacao/portas/. Ver docs/ADRs/ADR-004-organizacao-diretorios-modulos.md, seção Regras de importação.",
       severity: "error",
       from: { path: "^src/(modulos/[^/]+|compartilhado)/(dominio|aplicacao)/" },
       to: { path: BIBLIOTECAS_PROIBIDAS_NO_NUCLEO },
     },
     {
       name: "sem-modulo-inexistente",
-      comment: "Toda importação precisa ser resolvida.",
+      comment: 
+        "Importação não resolvida. Confira o caminho, o alias @/ (aponta para src/) e se o pacote está no package.json.",
       severity: "error",
       from: {},
       to: { couldNotResolve: true },
