@@ -21,7 +21,7 @@ Esqueleto inicial da aplicação, com o módulo `pontos-descarte` atravessando t
 Os detalhes e as justificativas estão na documentação abaixo.
 
 ## Como rodar
-Requer Node.js 22 ou mais recente.
+Requer Node.js 22 ou mais recente. Com o nvm, `nvm use` lê a versão do `.nvmrc`.
 
 ```bash
 npm install

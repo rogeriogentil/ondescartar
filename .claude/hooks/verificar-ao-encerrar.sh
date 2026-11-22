@@ -12,6 +12,15 @@ fi
 
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 
+# Usa a versão do Node do .nvmrc quando o nvm está instalado, porque o
+# hook não herda o Node escolhido no terminal.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  . "$NVM_DIR/nvm.sh"
+  nvm use --silent >/dev/null 2>&1 \
+    || echo "nvm não encontrou o Node do .nvmrc. Rode nvm install." >&2
+fi
+
 alterados=$(git status --porcelain 2>/dev/null)
 nao_enviados=$(git log --oneline '@{upstream}..HEAD' 2>/dev/null)
 if [ -z "$alterados" ] && [ -z "$nao_enviados" ]; then
