@@ -20,5 +20,6 @@ A versão no índice de [ADRs](../ADRs/README.md) acompanha a do cabeçalho.
 ## Mensagens de commit
 - Padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/): `tipo(escopo opcional): descrição`.
 - Tipos mais usados: `feat`, `fix`, `docs`, `refactor`, `test`, `chore` e `ci`.
-- Descrição em português, no presente (por exemplo, `docs: adiciona convenção de versionamento`).
+- Descrição em português, no presente e começando com letra minúscula (por exemplo, `docs: adiciona convenção de versionamento`).
 - Mudanças incompatíveis são marcadas com `!` após o tipo ou com o rodapé `BREAKING CHANGE:`.
+- O hook `commit-msg` valida a mensagem com o [commitlint](https://commitlint.js.org/) (configuração em `commitlint.config.mjs`). Ele é instalado pelo `npm install` e recusa o commit fora do padrão.

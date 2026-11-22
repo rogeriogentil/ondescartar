@@ -22,6 +22,7 @@ Rode `npm run verificar` (ESLint, regras de importação do ADR-004, tipos e tes
 ## Commits
 - [Conventional Commits](docs/convencoes/versionamento.md#mensagens-de-commit) em português, no presente (por exemplo, `feat(pontos-descarte): adiciona filtro por bairro`).
 - Commits direto na `main`, sem pull request, salvo pedido em contrário.
+- O hook `commit-msg` (commitlint) recusa mensagens fora do padrão. Corrija a mensagem; não use `--no-verify`.
 
 ## Decisões que não são suas
 Pergunte antes de:
