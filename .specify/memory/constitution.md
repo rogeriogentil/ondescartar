@@ -1,50 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constituição do [PROJECT_NAME]
+<!-- Exemplo: Constituição do Spec, Constituição do TaskFlow etc. -->
 
-## Core Principles
+## Princípios fundamentais
 
 ### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
+<!-- Exemplo: I. Biblioteca primeiro -->
 [PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+<!-- Exemplo: Toda funcionalidade começa como uma biblioteca independente; as bibliotecas devem ser autocontidas, testáveis isoladamente e documentadas; cada uma precisa de um propósito claro, sem bibliotecas só para organizar código -->
 
 ### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
+<!-- Exemplo: II. Interface de linha de comando -->
 [PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+<!-- Exemplo: Toda biblioteca expõe sua funcionalidade por linha de comando; protocolo de texto: stdin/argumentos → stdout, erros → stderr; suporta JSON e formato legível por pessoas -->
 
 ### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
+<!-- Exemplo: III. Teste primeiro (INEGOCIÁVEL) -->
 [PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+<!-- Exemplo: TDD obrigatório: os testes são escritos → aprovados pelo usuário → falham → só então se implementa; ciclo vermelho-verde-refatora seguido à risca -->
 
 ### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
+<!-- Exemplo: IV. Testes de integração -->
 [PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+<!-- Exemplo: Pontos que exigem testes de integração: contratos de bibliotecas novas, mudanças de contrato, comunicação entre serviços, esquemas compartilhados -->
 
 ### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
+<!-- Exemplo: V. Observabilidade, VI. Versionamento e mudanças incompatíveis, VII. Simplicidade -->
 [PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+<!-- Exemplo: Entrada e saída em texto facilitam a depuração; logs estruturados são obrigatórios; ou: formato MAJOR.MINOR.BUILD; ou: comece simples, princípio YAGNI -->
 
 ## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+<!-- Exemplo: Restrições adicionais, Requisitos de segurança, Padrões de desempenho etc. -->
 
 [SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+<!-- Exemplo: Requisitos da stack tecnológica, padrões de conformidade, políticas de implantação etc. -->
 
 ## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+<!-- Exemplo: Fluxo de desenvolvimento, Processo de revisão, Critérios de qualidade etc. -->
 
 [SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+<!-- Exemplo: Exigências de revisão de código, critérios de teste, processo de aprovação de implantação etc. -->
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+## Governança
+<!-- Exemplo: A constituição prevalece sobre todas as outras práticas; emendas exigem documentação, aprovação e plano de migração -->
 
 [GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+<!-- Exemplo: Toda revisão deve verificar a conformidade; a complexidade precisa ser justificada; use [GUIDANCE_FILE] como guia de desenvolvimento no dia a dia -->
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Versão**: [CONSTITUTION_VERSION] | **Ratificada em**: [RATIFICATION_DATE] | **Última emenda**: [LAST_AMENDED_DATE]
+<!-- Exemplo: Versão: 2.1.1 | Ratificada em: 2025-06-13 | Última emenda: 2025-07-16 -->
